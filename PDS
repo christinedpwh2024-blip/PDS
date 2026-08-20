@@ -1,0 +1,1353 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>PDS Hub | Planning & Design Section</title>
+
+<style>
+:root{
+    --bg:#f6f7f9;
+    --card:#ffffff;
+    --text:#17202a;
+    --muted:#7b8490;
+    --line:#e5e8ec;
+    --blue:#2457d6;
+    --blue-light:#edf3ff;
+    --green:#1d8a5a;
+    --yellow:#d99300;
+    --red:#d64545;
+    --sidebar:#ffffff;
+}
+
+*{
+    box-sizing:border-box;
+    margin:0;
+    padding:0;
+}
+
+body{
+    font-family:Inter,Segoe UI,Arial,sans-serif;
+    background:var(--bg);
+    color:var(--text);
+}
+
+/* SIDEBAR */
+
+.sidebar{
+    position:fixed;
+    left:0;
+    top:0;
+    bottom:0;
+    width:245px;
+    background:var(--sidebar);
+    border-right:1px solid var(--line);
+    padding:25px 16px;
+    z-index:100;
+}
+
+.logo{
+    font-size:22px;
+    font-weight:800;
+    margin-bottom:4px;
+}
+
+.logo span{
+    color:var(--blue);
+}
+
+.subtitle{
+    color:var(--muted);
+    font-size:12px;
+    margin-bottom:28px;
+}
+
+.nav-item{
+    display:flex;
+    align-items:center;
+    gap:12px;
+    padding:11px 13px;
+    margin:4px 0;
+    border-radius:8px;
+    color:#59636f;
+    cursor:pointer;
+    font-size:14px;
+}
+
+.nav-item:hover{
+    background:#f1f4f8;
+}
+
+.nav-item.active{
+    background:var(--blue-light);
+    color:var(--blue);
+    font-weight:700;
+}
+
+.nav-icon{
+    width:22px;
+    text-align:center;
+}
+
+/* MAIN */
+
+.main{
+    margin-left:245px;
+    min-height:100vh;
+}
+
+/* TOPBAR */
+
+.topbar{
+    height:72px;
+    background:white;
+    border-bottom:1px solid var(--line);
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    padding:0 35px;
+    position:sticky;
+    top:0;
+    z-index:50;
+}
+
+.search{
+    width:440px;
+    background:#f5f6f8;
+    border:1px solid var(--line);
+    border-radius:8px;
+    padding:11px 15px;
+    color:#7b8490;
+}
+
+.search input{
+    width:90%;
+    border:0;
+    outline:none;
+    background:transparent;
+    font-size:14px;
+}
+
+.user{
+    display:flex;
+    align-items:center;
+    gap:10px;
+}
+
+.avatar{
+    width:38px;
+    height:38px;
+    border-radius:50%;
+    background:#17202a;
+    color:white;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font-weight:bold;
+}
+
+.user-info strong{
+    display:block;
+    font-size:13px;
+}
+
+.user-info span{
+    font-size:11px;
+    color:var(--muted);
+}
+
+/* CONTENT */
+
+.content{
+    padding:32px 40px 50px;
+    max-width:1500px;
+}
+
+.date{
+    color:var(--muted);
+    font-size:12px;
+    font-weight:700;
+    letter-spacing:1px;
+    margin-bottom:8px;
+}
+
+h1{
+    font-size:30px;
+    margin-bottom:8px;
+}
+
+.intro{
+    color:var(--muted);
+    font-size:14px;
+}
+
+.actions{
+    margin-top:20px;
+    display:flex;
+    gap:10px;
+}
+
+button{
+    border:0;
+    cursor:pointer;
+    border-radius:7px;
+    padding:10px 15px;
+    font-weight:700;
+}
+
+.primary{
+    background:var(--blue);
+    color:white;
+}
+
+.secondary{
+    background:white;
+    border:1px solid var(--line);
+}
+
+/* CARDS */
+
+.section-title{
+    margin:35px 0 15px;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+}
+
+.section-title h2{
+    font-size:18px;
+}
+
+.section-title button{
+    background:transparent;
+    color:var(--blue);
+}
+
+.stats{
+    display:grid;
+    grid-template-columns:repeat(4,1fr);
+    gap:15px;
+}
+
+.stat{
+    background:white;
+    border:1px solid var(--line);
+    border-radius:10px;
+    padding:22px;
+}
+
+.stat-number{
+    font-size:32px;
+    font-weight:800;
+    margin-bottom:5px;
+}
+
+.stat-title{
+    font-size:13px;
+    color:var(--muted);
+}
+
+.stat-change{
+    margin-top:15px;
+    font-size:12px;
+    color:var(--green);
+}
+
+/* QUICK ACCESS */
+
+.quick{
+    display:grid;
+    grid-template-columns:repeat(4,1fr);
+    gap:15px;
+}
+
+.quick-card{
+    background:white;
+    border:1px solid var(--line);
+    border-radius:10px;
+    padding:20px;
+    cursor:pointer;
+    transition:.2s;
+}
+
+.quick-card:hover{
+    transform:translateY(-2px);
+    box-shadow:0 8px 25px rgba(0,0,0,.06);
+}
+
+.quick-icon{
+    width:38px;
+    height:38px;
+    border-radius:8px;
+    background:var(--blue-light);
+    color:var(--blue);
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    margin-bottom:15px;
+    font-weight:bold;
+}
+
+.quick-card strong{
+    display:block;
+    font-size:14px;
+}
+
+.quick-card span{
+    font-size:12px;
+    color:var(--muted);
+}
+
+/* LOWER GRID */
+
+.lower-grid{
+    display:grid;
+    grid-template-columns:1.15fr 1fr;
+    gap:20px;
+}
+
+.panel{
+    background:white;
+    border:1px solid var(--line);
+    border-radius:10px;
+    overflow:hidden;
+}
+
+.panel-header{
+    padding:18px 20px;
+    border-bottom:1px solid var(--line);
+    display:flex;
+    justify-content:space-between;
+}
+
+.panel-header strong{
+    font-size:15px;
+}
+
+.panel-header span{
+    color:var(--blue);
+    font-size:12px;
+}
+
+.item{
+    padding:17px 20px;
+    border-bottom:1px solid var(--line);
+    display:flex;
+    justify-content:space-between;
+    gap:20px;
+}
+
+.item:last-child{
+    border-bottom:0;
+}
+
+.item-title{
+    font-size:13px;
+    font-weight:700;
+}
+
+.item-sub{
+    font-size:12px;
+    color:var(--muted);
+    margin-top:4px;
+}
+
+.badge{
+    display:inline-block;
+    padding:4px 8px;
+    border-radius:20px;
+    font-size:10px;
+    font-weight:800;
+}
+
+.badge.red{
+    background:#fff0f0;
+    color:var(--red);
+}
+
+.badge.yellow{
+    background:#fff7df;
+    color:var(--yellow);
+}
+
+.badge.green{
+    background:#eaf8f1;
+    color:var(--green);
+}
+
+/* ACTIVITY */
+
+.activity{
+    display:flex;
+    gap:12px;
+    padding:15px 20px;
+    border-bottom:1px solid var(--line);
+}
+
+.activity-avatar{
+    width:34px;
+    height:34px;
+    border-radius:50%;
+    background:#edf0f4;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font-size:11px;
+    font-weight:800;
+}
+
+.activity-text{
+    font-size:13px;
+}
+
+.activity-time{
+    color:var(--muted);
+    font-size:11px;
+}
+
+/* ANNOUNCEMENT */
+
+.announcement{
+    margin-top:20px;
+    background:#17202a;
+    color:white;
+    border-radius:10px;
+    padding:25px;
+}
+
+.announcement small{
+    color:#8fb1ff;
+    font-weight:800;
+    letter-spacing:1px;
+}
+
+.announcement h3{
+    margin:8px 0;
+}
+
+.announcement p{
+    color:#c2c8d0;
+    font-size:13px;
+}
+
+/* PAGES */
+
+.page{
+    display:none;
+}
+
+.page.active{
+    display:block;
+}
+
+/* MOBILE */
+
+.mobile-menu{
+    display:none;
+}
+
+@media(max-width:1000px){
+
+    .sidebar{
+        transform:translateX(-100%);
+        transition:.25s;
+    }
+
+    .sidebar.open{
+        transform:translateX(0);
+    }
+
+    .main{
+        margin-left:0;
+    }
+
+    .mobile-menu{
+        display:block;
+        font-size:22px;
+        background:transparent;
+        padding:0;
+        margin-right:15px;
+    }
+
+    .topbar{
+        padding:0 18px;
+    }
+
+    .search{
+        width:45%;
+    }
+
+    .stats,
+    .quick{
+        grid-template-columns:repeat(2,1fr);
+    }
+
+    .lower-grid{
+        grid-template-columns:1fr;
+    }
+}
+
+@media(max-width:600px){
+
+    .content{
+        padding:25px 18px;
+    }
+
+    .topbar{
+        height:65px;
+    }
+
+    .search{
+        display:none;
+    }
+
+    .user-info{
+        display:none;
+    }
+
+    .stats,
+    .quick{
+        grid-template-columns:1fr;
+    }
+
+    h1{
+        font-size:25px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<!-- SIDEBAR -->
+
+<aside class="sidebar" id="sidebar">
+
+    <div class="logo">
+        <span>PDS</span> Hub
+    </div>
+
+    <div class="subtitle">
+        Planning & Design Section
+    </div>
+
+    <div class="nav-item active" onclick="showPage('overview',this)">
+        <span class="nav-icon">⌂</span>
+        Overview
+    </div>
+
+    <div class="nav-item" onclick="showPage('orders',this)">
+        <span class="nav-icon">▤</span>
+        Department Orders
+    </div>
+
+    <div class="nav-item" onclick="showPage('standards',this)">
+        <span class="nav-icon">◇</span>
+        Standards & Templates
+    </div>
+
+    <div class="nav-item" onclick="showPage('forms',this)">
+        <span class="nav-icon">▣</span>
+        Forms Hub
+    </div>
+
+    <div class="nav-item" onclick="showPage('projects',this)">
+        <span class="nav-icon">◫</span>
+        Project Monitoring
+    </div>
+
+    <div class="nav-item" onclick="showPage('myprojects',this)">
+        <span class="nav-icon">5</span>
+        My Projects
+    </div>
+
+    <div class="nav-item" onclick="showPage('team',this)">
+        <span class="nav-icon">◎</span>
+        Team Directory
+    </div>
+
+    <div class="nav-item" onclick="showPage('content',this)">
+        <span class="nav-icon">⚙</span>
+        Content Manager
+    </div>
+
+</aside>
+
+
+<!-- MAIN -->
+
+<div class="main">
+
+<header class="topbar">
+
+    <button class="mobile-menu" onclick="toggleSidebar()">☰</button>
+
+    <div class="search">
+        ⌕
+        <input
+            type="text"
+            id="search"
+            placeholder="Search DOs, formats, forms, projects..."
+            onkeyup="globalSearch()">
+    </div>
+
+    <div class="user">
+
+        <div class="avatar">JM</div>
+
+        <div class="user-info">
+            <strong>Jamie Mendoza</strong>
+            <span>Engineer II</span>
+        </div>
+
+    </div>
+
+</header>
+
+
+<div class="content">
+
+
+<!-- ================= OVERVIEW ================= -->
+
+<section id="overview" class="page active">
+
+    <div class="date">
+        WEDNESDAY · 19 AUG 2026
+    </div>
+
+    <h1>Magandang araw, Jamie! 👋</h1>
+
+    <p class="intro">
+        Here's what needs your attention today.
+        You have 3 upcoming deadlines this week.
+    </p>
+
+    <div class="actions">
+        <button class="primary"
+                onclick="showPage('myprojects')">
+            View my projects →
+        </button>
+
+        <button class="secondary"
+                onclick="newUpdate()">
+            + New update
+        </button>
+    </div>
+
+
+    <!-- PROJECT STATUS -->
+
+    <div class="section-title">
+        <h2>Project status</h2>
+
+        <button onclick="showPage('projects')">
+            View all projects →
+        </button>
+    </div>
+
+
+    <div class="stats">
+
+        <div class="stat">
+            <div class="stat-number">32</div>
+            <div class="stat-title">
+                Active projects
+            </div>
+            <div class="stat-change">
+                +4 this month ↗
+            </div>
+        </div>
+
+        <div class="stat">
+            <div class="stat-number">8</div>
+            <div class="stat-title">
+                For review
+            </div>
+            <div class="stat-change">
+                2 due this week ↗
+            </div>
+        </div>
+
+        <div class="stat">
+            <div class="stat-number">14</div>
+            <div class="stat-title">
+                Completed
+            </div>
+            <div class="stat-change">
+                2026 projects
+            </div>
+        </div>
+
+        <div class="stat">
+            <div class="stat-number">5</div>
+            <div class="stat-title">
+                Needs action
+            </div>
+            <div class="stat-change">
+                View items ↗
+            </div>
+        </div>
+
+    </div>
+
+
+    <!-- QUICK ACCESS -->
+
+    <div class="section-title">
+        <h2>Quick access</h2>
+        <button>Customize</button>
+    </div>
+
+    <div class="quick">
+
+        <div class="quick-card"
+             onclick="showPage('orders')">
+
+            <div class="quick-icon">D</div>
+
+            <strong>Department Orders</strong>
+
+            <span>
+                Latest issuances →
+            </span>
+
+        </div>
+
+
+        <div class="quick-card"
+             onclick="showPage('standards')">
+
+            <div class="quick-icon">P</div>
+
+            <strong>POW & ABC</strong>
+
+            <span>
+                Current formats →
+            </span>
+
+        </div>
+
+
+        <div class="quick-card"
+             onclick="showPage('forms')">
+
+            <div class="quick-icon">F</div>
+
+            <strong>Forms Hub</strong>
+
+            <span>
+                Admin & field forms →
+            </span>
+
+        </div>
+
+
+        <div class="quick-card"
+             onclick="showPage('projects')">
+
+            <div class="quick-icon">P</div>
+
+            <strong>Project Monitoring</strong>
+
+            <span>
+                Track projects →
+            </span>
+
+        </div>
+
+    </div>
+
+
+    <!-- DEADLINES / FILES -->
+
+    <div class="section-title">
+        <h2>Deadlines & recent files</h2>
+    </div>
+
+    <div class="lower-grid">
+
+        <div class="panel">
+
+            <div class="panel-header">
+                <strong>Deadlines</strong>
+                <span>Calendar</span>
+            </div>
+
+            <div class="item">
+
+                <div>
+                    <div class="item-title">
+                        21 AUG
+                    </div>
+
+                    <div class="item-sub">
+                        POW review · Package 26B-014
+                        <br>
+                        Batangas City · 2 days left
+                    </div>
+                </div>
+
+                <span class="badge red">
+                    Urgent
+                </span>
+
+            </div>
+
+
+            <div class="item">
+
+                <div>
+                    <div class="item-title">
+                        25 AUG
+                    </div>
+
+                    <div class="item-sub">
+                        Submit updated survey data
+                        <br>
+                        San Pascual · 6 days left
+                    </div>
+                </div>
+
+                <span class="badge yellow">
+                    Upcoming
+                </span>
+
+            </div>
+
+        </div>
+
+
+        <div class="panel">
+
+            <div class="panel-header">
+
+                <strong>
+                    Recently updated files
+                </strong>
+
+                <span>
+                    See library →
+                </span>
+
+            </div>
+
+
+            <div class="item">
+
+                <div>
+                    <div class="item-title">
+                        Detailed Unit Price Analysis (DUPA)
+                    </div>
+
+                    <div class="item-sub">
+                        v2026.2 · Updated Aug 14, 2026
+                    </div>
+                </div>
+
+                <span class="badge green">
+                    Latest
+                </span>
+
+            </div>
+
+
+            <div class="item">
+
+                <div>
+                    <div class="item-title">
+                        Program of Work (POW)
+                    </div>
+
+                    <div class="item-sub">
+                        v5.1 · Updated Aug 12, 2026
+                    </div>
+                </div>
+
+            </div>
+
+
+            <div class="item">
+
+                <div>
+                    <div class="item-title">
+                        Approved Budget for the Contract (ABC)
+                    </div>
+
+                    <div class="item-sub">
+                        v4.3 · Updated Jul 30, 2026
+                    </div>
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- TEAM -->
+
+    <div class="section-title">
+        <h2>PDS activity</h2>
+        <button>View all</button>
+    </div>
+
+    <div class="panel">
+
+        <div class="activity">
+
+            <div class="activity-avatar">
+                AC
+            </div>
+
+            <div class="activity-text">
+                <strong>Alyssa</strong>
+                completed MPB plans · Bauan
+
+                <div class="activity-time">
+                    12m
+                </div>
+            </div>
+
+        </div>
+
+
+        <div class="activity">
+
+            <div class="activity-avatar">
+                PR
+            </div>
+
+            <div class="activity-text">
+                <strong>Paolo</strong>
+                updated status · Malindig Bridge
+
+                <div class="activity-time">
+                    1h
+                </div>
+            </div>
+
+        </div>
+
+
+        <div class="activity">
+
+            <div class="activity-avatar">
+                RG
+            </div>
+
+            <div class="activity-text">
+                <strong>Rina</strong>
+                uploaded DO 72, s. 2026
+
+                <div class="activity-time">
+                    3h
+                </div>
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- ANNOUNCEMENT -->
+
+    <div class="announcement">
+
+        <small>
+            ANNOUNCEMENT
+        </small>
+
+        <h3>
+            New POW and DUPA formats are now in effect
+        </h3>
+
+        <p>
+            Please use the approved August 2026 versions
+            for all new project submissions.
+        </p>
+
+    </div>
+
+</section>
+
+
+<!-- ================= OTHER PAGES ================= -->
+
+<section id="orders" class="page">
+
+    <h1>Department Orders</h1>
+
+    <p class="intro">
+        Browse Department Orders and latest issuances.
+    </p>
+
+    <div class="panel" style="margin-top:25px">
+
+        <div class="item">
+            <div>
+                <div class="item-title">
+                    DO 72, s. 2026
+                </div>
+                <div class="item-sub">
+                    Latest Department Order
+                </div>
+            </div>
+            <span class="badge green">Latest</span>
+        </div>
+
+        <div class="item">
+            <div>
+                <div class="item-title">
+                    DO 28, s. 2019
+                </div>
+                <div class="item-sub">
+                    Cost Estimation Manual
+                </div>
+            </div>
+        </div>
+
+        <div class="item">
+            <div>
+                <div class="item-title">
+                    Department Orders Library
+                </div>
+                <div class="item-sub">
+                    Add your documents here
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+</section>
+
+
+<section id="standards" class="page">
+
+    <h1>Standards & Templates</h1>
+
+    <p class="intro">
+        Access current project formats and templates.
+    </p>
+
+    <div class="quick" style="margin-top:30px">
+
+        <div class="quick-card">
+            <div class="quick-icon">P</div>
+            <strong>Program of Work</strong>
+            <span>POW v5.1</span>
+        </div>
+
+        <div class="quick-card">
+            <div class="quick-icon">D</div>
+            <strong>DUPA</strong>
+            <span>DUPA v2026.2</span>
+        </div>
+
+        <div class="quick-card">
+            <div class="quick-icon">A</div>
+            <strong>ABC</strong>
+            <span>ABC v4.3</span>
+        </div>
+
+    </div>
+
+</section>
+
+
+<section id="forms" class="page">
+
+    <h1>Forms Hub</h1>
+
+    <p class="intro">
+        Administrative and field forms.
+    </p>
+
+    <div class="quick" style="margin-top:30px">
+
+        <div class="quick-card">
+            <div class="quick-icon">F</div>
+            <strong>Field Forms</strong>
+            <span>Site documentation</span>
+        </div>
+
+        <div class="quick-card">
+            <div class="quick-icon">A</div>
+            <strong>Administrative Forms</strong>
+            <span>Office requirements</span>
+        </div>
+
+        <div class="quick-card">
+            <div class="quick-icon">R</div>
+            <strong>Reports</strong>
+            <span>Project reports</span>
+        </div>
+
+    </div>
+
+</section>
+
+
+<section id="projects" class="page">
+
+    <h1>Project Monitoring</h1>
+
+    <p class="intro">
+        Monitor active and completed projects.
+    </p>
+
+    <div class="stats" style="margin-top:30px">
+
+        <div class="stat">
+            <div class="stat-number">32</div>
+            <div class="stat-title">Active projects</div>
+        </div>
+
+        <div class="stat">
+            <div class="stat-number">8</div>
+            <div class="stat-title">For review</div>
+        </div>
+
+        <div class="stat">
+            <div class="stat-number">14</div>
+            <div class="stat-title">Completed</div>
+        </div>
+
+        <div class="stat">
+            <div class="stat-number">5</div>
+            <div class="stat-title">Needs action</div>
+        </div>
+
+    </div>
+
+</section>
+
+
+<section id="myprojects" class="page">
+
+    <h1>My Projects</h1>
+
+    <p class="intro">
+        Projects assigned to you.
+    </p>
+
+    <div class="panel" style="margin-top:30px">
+
+        <div class="item">
+            <div>
+                <div class="item-title">
+                    Package 26B-014
+                </div>
+                <div class="item-sub">
+                    Batangas City · POW review
+                </div>
+            </div>
+            <span class="badge red">Urgent</span>
+        </div>
+
+        <div class="item">
+            <div>
+                <div class="item-title">
+                    San Pascual Survey
+                </div>
+                <div class="item-sub">
+                    Updated survey data required
+                </div>
+            </div>
+            <span class="badge yellow">Upcoming</span>
+        </div>
+
+    </div>
+
+</section>
+
+
+<section id="team" class="page">
+
+    <h1>Team Directory</h1>
+
+    <p class="intro">
+        Planning & Design Section team.
+    </p>
+
+    <div class="quick" style="margin-top:30px">
+
+        <div class="quick-card">
+            <div class="quick-icon">JM</div>
+            <strong>Jamie Mendoza</strong>
+            <span>Engineer II</span>
+        </div>
+
+        <div class="quick-card">
+            <div class="quick-icon">AC</div>
+            <strong>Alyssa</strong>
+            <span>Planning & Design</span>
+        </div>
+
+        <div class="quick-card">
+            <div class="quick-icon">PR</div>
+            <strong>Paolo</strong>
+            <span>Planning & Design</span>
+        </div>
+
+        <div class="quick-card">
+            <div class="quick-icon">RG</div>
+            <strong>Rina</strong>
+            <span>Planning & Design</span>
+        </div>
+
+    </div>
+
+</section>
+
+
+<section id="content" class="page">
+
+    <h1>Content Manager</h1>
+
+    <p class="intro">
+        Manage documents, announcements and portal content.
+    </p>
+
+    <div class="actions">
+
+        <button class="primary"
+                onclick="newUpdate()">
+            + Add content
+        </button>
+
+    </div>
+
+    <div class="panel" style="margin-top:25px">
+
+        <div class="item">
+            <div>
+                <div class="item-title">
+                    POW and DUPA announcement
+                </div>
+                <div class="item-sub">
+                    Published August 2026
+                </div>
+            </div>
+            <span class="badge green">Published</span>
+        </div>
+
+    </div>
+
+</section>
+
+
+</div>
+</div>
+
+
+<script>
+
+/* PAGE NAVIGATION */
+
+function showPage(pageId, element){
+
+    document.querySelectorAll(".page")
+        .forEach(page=>{
+            page.classList.remove("active");
+        });
+
+    const page=document.getElementById(pageId);
+
+    if(page){
+        page.classList.add("active");
+    }
+
+    document.querySelectorAll(".nav-item")
+        .forEach(item=>{
+            item.classList.remove("active");
+        });
+
+    if(element){
+        element.classList.add("active");
+    }
+
+    document.getElementById("sidebar")
+        .classList.remove("open");
+
+    window.scrollTo({
+        top:0,
+        behavior:"smooth"
+    });
+}
+
+
+/* MOBILE SIDEBAR */
+
+function toggleSidebar(){
+
+    document
+        .getElementById("sidebar")
+        .classList.toggle("open");
+
+}
+
+
+/* NEW UPDATE */
+
+function newUpdate(){
+
+    const title=prompt(
+        "Enter the title of your new update:"
+    );
+
+    if(title){
+
+        alert(
+            "New update created:\n\n"+title+
+            "\n\nConnect this action to a database or backend to permanently save it."
+        );
+
+    }
+
+}
+
+
+/* GLOBAL SEARCH */
+
+function globalSearch(){
+
+    const query=
+        document
+        .getElementById("search")
+        .value
+        .toLowerCase()
+        .trim();
+
+    if(!query){
+        return;
+    }
+
+    const pages=document.querySelectorAll(".page");
+
+    pages.forEach(page=>{
+
+        const text=
+            page.innerText.toLowerCase();
+
+        if(text.includes(query)){
+
+            page.classList.add("active");
+
+        }else{
+
+            page.classList.remove("active");
+
+        }
+
+    });
+
+}
+
+</script>
+
+</body>
+</html>
